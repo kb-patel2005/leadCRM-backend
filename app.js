@@ -3,8 +3,6 @@ import cors from "cors";
 import dotenv from "dotenv";
 import morgan from "morgan";
 import cookieParser from "cookie-parser";
-
-
 import authRoutes from "./routes/authRoutes.js";
 import leadRoutes from "./routes/leadRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
@@ -16,12 +14,11 @@ dotenv.config();
 const app = express();
 
 
-// Global Middleware
-
 app.use(
     cors({
-        origin: process.env.CLIENT_URL || "http://localhost:5173",
-        credentials:true
+        origin: ["http://localhost:5173","https://crmfron.netlify.app"],
+        methods: ["GET", "POST", "PUT", "DELETE"],
+        credentials: true
     })
 );
 
@@ -30,7 +27,7 @@ app.use(express.json());
 
 
 app.use(express.urlencoded({
-    extended:true
+    extended: true
 }));
 
 
@@ -38,10 +35,6 @@ app.use(cookieParser());
 
 
 app.use(morgan("dev"));
-
-
-
-// API Routes
 
 app.use(
     "/api/auth",
@@ -60,14 +53,12 @@ app.use(
     userRoutes
 );
 
-
-
 // Health Check API
 
-app.get("/",(req,res)=>{
+app.get("/", (req, res) => {
 
     res.status(200).json({
-        message:"Lead Management API Running"
+        message: "Lead Management API Running"
     });
 
 });
@@ -78,7 +69,7 @@ app.get("/",(req,res)=>{
 // Global Error Handler
 
 app.use(
-    (err,req,res,next)=>{
+    (err, req, res, next) => {
 
 
         console.error(err.stack);
@@ -87,13 +78,13 @@ app.use(
         res.status(
             err.statusCode || 500
         )
-        .json({
+            .json({
 
-            message:
-            err.message ||
-            "Internal Server Error"
+                message:
+                    err.message ||
+                    "Internal Server Error"
 
-        });
+            });
 
 
     }
